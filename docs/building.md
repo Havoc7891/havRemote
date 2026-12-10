@@ -222,7 +222,7 @@ remain manually maintained release history.
 ## Visual Studio
 
 Debug and Release application builds and headless test suites have been verified
-with the Visual Studio 2022 MSVC 19.44 toolset and havCSON 0.5.1.
+with the Visual Studio 2022 MSVC 19.44 toolset and havCSON 0.7.0.
 
 Install Visual Studio 2022 or its Build Tools with the desktop C++ workload and
 a Windows SDK. Select a sufficiently recent MSVC toolset and standard library
@@ -362,11 +362,11 @@ centralized in [`cmake/DependencyVersions.cmake`](../cmake/DependencyVersions.cm
 
 | Dependency | Default ref      | Build role                                               |
 | ---------- | ---------------- | -------------------------------------------------------- |
-| wxWidgets  | `v3.3.3`         | UI and portable base helpers, shared libraries           |
-| curl       | `curl-8_21_0`    | FTP/FTPS and HTTPS release checks, shared library        |
+| wxWidgets  | `v3.3.4`         | UI and portable base helpers, shared libraries           |
+| curl       | `curl-8_24_0`    | FTP/FTPS and HTTPS release checks, shared library        |
 | libssh2    | `libssh2-1.11.1` | SFTP, shared library                                     |
-| LibreSSL   | `v4.3.2`         | curl TLS and libssh2 crypto on Windows, shared libraries |
-| Catch2     | `v3.16.0`        | Headless tests                                           |
+| LibreSSL   | `v4.4.1`         | curl TLS and libssh2 crypto on Windows, shared libraries |
+| Catch2     | `v3.16.1`        | Headless tests                                           |
 | havCSON    | `main`           | Header-only configuration library                        |
 
 Every ref is a CMake cache variable and can be overridden without editing the
@@ -380,7 +380,20 @@ The variable names are
 `HAVREMOTE_WXWIDGETS_REF`, `HAVREMOTE_CURL_REF`,
 `HAVREMOTE_LIBSSH2_REF`, `HAVREMOTE_LIBRESSL_REF`,
 `HAVREMOTE_CATCH2_REF`, and `HAVREMOTE_HAVCSON_REF`. Each configuration compiles
-a havCSON API probe and requires compatibility with the 0.5.x interface.
+a havCSON API probe and requires compatibility with the 0.7.x interface.
+
+An existing build tree keeps its cached refs when a default changes. Configuration
+warns about every ref that differs from its default. Unless the override is
+intentional, pass the new default explicitly or configure with a fresh cache:
+
+```powershell
+cmake --preset mingw-debug-local -DHAVREMOTE_CURL_REF=<default ref>
+cmake --preset mingw-debug-local --fresh
+```
+
+After wxWidgets moves to a new version in an existing MinGW build tree, delete
+the previous version's `wx*.dll` and `wx*.dll.debug` files from the build
+directory. The runtime audit rejects DLLs that the build no longer produces.
 
 The public release checker is compiled for `Havoc7891/havRemote` by default.
 Downstream builds can select a different public release repository with the

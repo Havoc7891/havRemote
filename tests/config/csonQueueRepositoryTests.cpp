@@ -582,11 +582,11 @@ namespace havremote::config
     };
 
     constexpr std::array scenarios{
-        Scenario{"parse", "formatVersion: 1\nitems: \"\\q\"\n",
+        Scenario{"parse", "formatVersion: 1\nitems: \"\\u12\"\n",
                  ConfigErrorKind::Parse},
         Scenario{"validation", "formatVersion: 1\nitems: {}\n",
                  ConfigErrorKind::Validation},
-        Scenario{"empty", "", ConfigErrorKind::Validation},
+        Scenario{"empty", "", ConfigErrorKind::Parse},
     };
 
     test::TempDirectory directory;

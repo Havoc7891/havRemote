@@ -22,7 +22,7 @@ __declspec(dllexport)
 int SshValue(void) { return CryptoValue(); }
 ]=])
 file(WRITE "${CMAKE_CURRENT_BINARY_DIR}/ssl.c" [=[
-#include <provider.h>
+int CryptoValue(void);
 #ifdef _WIN32
 __declspec(dllexport)
 #endif

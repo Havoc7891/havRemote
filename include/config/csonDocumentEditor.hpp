@@ -13,8 +13,8 @@
 #include <string_view>
 #include <vector>
 
-static_assert(havCSON::VersionMajor == 0 && havCSON::VersionMinor == 5,
-              "havRemote requires a havCSON 0.5.x lossless API");
+static_assert(havCSON::VersionMajor == 0 && havCSON::VersionMinor == 7,
+              "havRemote requires a havCSON 0.7.x lossless API");
 
 namespace havremote::config
 {

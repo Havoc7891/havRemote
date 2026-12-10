@@ -638,8 +638,7 @@ ftpEncoding: "UTF-8", ftpDataConnectionMode: "passive"})";
              repeated("'a':") + "0",
              repeated("\"a\":") + "0",
              repeated("a:b:0, ") + "z:0",
-             repeated("a:b:0\n") + "z:0",
-             "###\r# ignored quote\r" + repeated("a:") + "0",
+             "###\n# ignored quote\n###\n" + repeated("a:") + "0",
              "[" + repeated("a:") + "0]",
              "{\"field\":" + repeated("'a':") + "0}",
              std::string(10'000U, '[') + "0" + std::string(10'000U, ']')})
@@ -658,7 +657,8 @@ ftpEncoding: "UTF-8", ftpDataConnectionMode: "passive"})";
     // A wide, shallow document must reach normal duplicate-key validation.
     // Counting every colon as a permanently active container rejects it early.
     for (const auto &source : {repeated("a:0, ") + "z:0",
-                               repeated("a:0\n") + "z:0"})
+                               repeated("a:0\n") + "z:0",
+                               repeated("a:b:0\n") + "z:0"})
     {
       test::WriteText(file, source);
 

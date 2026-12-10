@@ -26,8 +26,8 @@ set(_havremote_havcson_probe_dir "${CMAKE_BINARY_DIR}/CMakeFiles/havcson-version
 file(MAKE_DIRECTORY "${_havremote_havcson_probe_dir}")
 file(WRITE "${_havremote_havcson_probe_dir}/version.cpp" [=[
 #include <havCSON.hpp>
-static_assert(havCSON::VersionMajor == 0 && havCSON::VersionMinor == 5,
-              "havRemote requires the havCSON 0.5.x API");
+static_assert(havCSON::VersionMajor == 0 && havCSON::VersionMinor == 7,
+              "havRemote requires the havCSON 0.7.x API");
 int main()
 {
   havCSON::ParseOptions options;
@@ -72,7 +72,7 @@ try_compile(HAVREMOTE_HAVCSON_COMPATIBLE
 if(NOT HAVREMOTE_HAVCSON_COMPATIBLE)
   message(FATAL_ERROR
     "Could not compile havCSON ref '${HAVREMOTE_HAVCSON_REF}' with its required "
-    "0.5.x API using ${CMAKE_CXX_COMPILER_ID} ${CMAKE_CXX_COMPILER_VERSION}:\n"
+    "0.7.x API using ${CMAKE_CXX_COMPILER_ID} ${CMAKE_CXX_COMPILER_VERSION}:\n"
     "${_havremote_havcson_probe_output}")
 endif()
 unset(_havremote_havcson_probe_dir)

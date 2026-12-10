@@ -327,7 +327,7 @@ namespace havremote::localization
 language:
   code: "en"
   displayName: "English"
-strings: "\q"
+strings: "\u12"
 )");
 
         const auto result = TranslationCatalog::Load(directory.Path(), "en");

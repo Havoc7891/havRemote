@@ -3303,7 +3303,7 @@ tlsTrust: [])");
 
     const auto malformed = directory.Path() / "malformed.cson";
 
-    const std::string malformedText = "formatVersion: 1\nsettings: \"\\q\"\n";
+    const std::string malformedText = "formatVersion: 1\nsettings: \"\\u12\"\n";
 
     WriteText(malformed, malformedText);
 

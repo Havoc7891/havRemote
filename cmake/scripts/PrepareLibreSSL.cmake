@@ -49,6 +49,22 @@ if(_prepared_head STREQUAL _source_head AND _generated_tree_complete)
 endif()
 
 message(STATUS "Preparing LibreSSL portable sources for ${_source_head}")
+if(EXISTS "${SOURCE_DIR}/openbsd/.git")
+  # update.sh resolves origin/<OPENBSD_BRANCH> in its nested OpenBSD checkout
+  # before fetching it. A checkout left by an older LibreSSL ref does not know
+  # a newer release branch yet, so refresh its remote refs first.
+  execute_process(
+    COMMAND "${GIT_EXECUTABLE}" -C "${SOURCE_DIR}/openbsd" fetch
+    RESULT_VARIABLE _fetch_result
+    COMMAND_ECHO STDOUT
+  )
+  if(NOT _fetch_result EQUAL 0)
+    message(WARNING
+      "Could not refresh the nested OpenBSD checkout in ${SOURCE_DIR}/openbsd "
+      "(git fetch exit code ${_fetch_result}). update.sh may not find the "
+      "release branch of a newer LibreSSL ref.")
+  endif()
+endif()
 if(NATIVE_WINDOWS)
   # Pass the native path as a positional argument instead of interpolating it
   # into shell source. This keeps valid Windows path characters such as an
